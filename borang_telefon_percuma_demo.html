@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Permohonan Telefon Percuma</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px;
+         font-family: Arial, sans-serif; background: #f3f5f9; color: #182230; }
+  main { width: 100%; max-width: 440px; background: white; padding: 26px;
+         border-radius: 18px; box-shadow: 0 8px 30px #15223818; }
+  h1 { font-size: 23px; margin: 0 0 8px; }
+  .note { color: #5d6878; font-size: 13px; line-height: 1.5; margin-bottom: 22px; }
+  label { display: block; font-weight: 700; font-size: 14px; margin: 15px 0 7px; }
+  input { width: 100%; padding: 12px; border: 1px solid #cbd2dc; border-radius: 9px; font-size: 16px; }
+  button { width: 100%; margin-top: 20px; padding: 13px; border: 0; border-radius: 9px;
+           background: #1769e0; color: white; font-size: 16px; font-weight: 700; }
+  #result { margin-top: 14px; white-space: pre-wrap; font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>📱 Borang Permohonan Telefon Percuma</h1>
+  <p class="note"><strong>Borang demo peribadi.</strong> Ini bukan tawaran atau permohonan rasmi dan maklumat tidak dihantar ke mana-mana.</p>
+  <form id="form">
+    <label for="nama">Nama mengikut IC</label>
+    <input id="nama" autocomplete="name" required>
+    <label for="matrik">Nombor kad matrik</label>
+    <input id="matrik" required>
+    <label for="kelas">Kelas</label>
+    <input id="kelas" placeholder="Contoh: 1A" required>
+    <label>Nombor IC</label>
+    <p class="note">Tidak diminta demi keselamatan maklumat peribadi.</p>
+    <button type="submit">Sediakan ringkasan</button>
+  </form>
+  <div id="result" aria-live="polite"></div>
+</main>
+<script>
+document.getElementById('form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const summary = 'BORANG DEMO — BUKAN PERMOHONAN RASMI\n' +
+    'Nama: ' + document.getElementById('nama').value.trim() + '\n' +
+    'No. matrik: ' + document.getElementById('matrik').value.trim() + '\n' +
+    'Kelas: ' + document.getElementById('kelas').value.trim();
+  document.getElementById('result').textContent = summary;
+});
+</script>
+</body>
+</html>
